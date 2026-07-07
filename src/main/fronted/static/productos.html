@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Productos · Bodega Guadalupe</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="app-layout">
+        <div id="sidebar-container"></div>
+
+        <div class="main-content">
+            <header class="topbar">
+                <div>
+                    <div class="topbar__titulo">Productos</div>
+                    <div class="topbar__subtitulo">Catálogo e inventario de la tienda</div>
+                </div>
+            </header>
+
+            <main class="contenido">
+                <div class="modulo-header">
+                    <div class="modulo-header__izquierda flex-wrap">
+                        <div class="buscador">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+                            <input type="text" id="buscador-productos" placeholder="Buscar por nombre o código...">
+                        </div>
+                        <select class="form-select" id="filtro-categoria" style="max-width:200px;">
+                            <option value="">Todas las categorías</option>
+                        </select>
+                        <select class="form-select" id="filtro-estado-stock" style="max-width:180px;">
+                            <option value="todos">Todo el stock</option>
+                            <option value="con_stock">Con stock</option>
+                            <option value="stock_bajo">Stock bajo</option>
+                            <option value="sin_stock">Sin stock</option>
+                        </select>
+                        <select class="form-select" id="filtro-orden" style="max-width:200px;">
+                            <option value="nombre_asc">Nombre (A-Z)</option>
+                            <option value="nombre_desc">Nombre (Z-A)</option>
+                            <option value="precio_asc">Precio: menor a mayor</option>
+                            <option value="precio_desc">Precio: mayor a menor</option>
+                            <option value="stock_asc">Stock: menor a mayor</option>
+                            <option value="stock_desc">Stock: mayor a menor</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-pos-primario" id="btn-nuevo-producto" data-solo-admin>
+                        + Nuevo producto
+                    </button>
+                </div>
+
+                <div class="card-pos" style="padding:0;">
+                    <div class="table-responsive">
+                        <table class="tabla-pos">
+                            <thead>
+                                <tr>
+                                    <th>Producto</th>
+                                    <th>Código de barras</th>
+                                    <th>Categoría</th>
+                                    <th>Precio</th>
+                                    <th>Stock</th>
+                                    <th style="width:120px;" data-solo-admin>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-productos-body"></tbody>
+                        </table>
+                    </div>
+                    <div class="d-flex justify-content-end p-3" id="paginacion-productos"></div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal crear/editar producto -->
+    <div class="modal fade" id="modal-producto" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content" style="border-radius:16px; border:none;">
+                <form id="form-producto">
+                    <div class="modal-header">
+                        <h5 class="modal-title font-display" id="modal-producto-titulo">Nuevo producto</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" id="producto-id">
+
+                        <div class="mb-3 text-center">
+                            <img id="producto-preview" src="" alt="Vista previa" style="width:90px;height:90px;object-fit:cover;border-radius:12px;display:none; margin:0 auto;">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="producto-imagen">Imagen del producto</label>
+                            <input type="file" class="form-control" id="producto-imagen" accept="image/*">
+                        </div>
+
+                        <div class="row g-2 mb-1">
+                            <div class="col-7">
+                                <label class="form-label" for="producto-codigo">Código de barras</label>
+                                <input type="text" class="form-control" id="producto-codigo" required>
+                            </div>
+                            <div class="col-5">
+                                <label class="form-label" for="producto-categoria">Categoría</label>
+                                <select class="form-select" id="producto-categoria" required></select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="producto-nombre">Nombre</label>
+                            <input type="text" class="form-control" id="producto-nombre" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="producto-descripcion">Descripción</label>
+                            <textarea class="form-control" id="producto-descripcion" rows="2"></textarea>
+                        </div>
+
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <label class="form-label" for="producto-precio">Precio (S/)</label>
+                                <input type="number" step="0.01" min="0.01" class="form-control" id="producto-precio" required>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label" for="producto-stock">Stock</label>
+                                <input type="number" min="0" class="form-control" id="producto-stock" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-pos-secundario" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-pos-primario">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/productos.js"></script>
+</body>
+</html>

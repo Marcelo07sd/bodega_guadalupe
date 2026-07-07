@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Bodega Guadalupe · POS</title>
+    <script src="js/auth.js"></script>
+    <script>
+        const usuario = obtenerUsuarioSesion();
+        if (usuario) {
+            window.location.replace(usuario.rol === 'ADMINISTRADOR' ? 'dashboard.html' : 'ventas.html');
+        } else {
+            window.location.replace('login.html');
+        }
+    </script>
+</head>
+<body></body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Categorías · Bodega Guadalupe</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="app-layout">
+        <div id="sidebar-container"></div>
+
+        <div class="main-content">
+            <header class="topbar">
+                <div>
+                    <div class="topbar__titulo">Categorías</div>
+                    <div class="topbar__subtitulo">Organiza los productos de la tienda por categoría</div>
+                </div>
+            </header>
+
+            <main class="contenido">
+                <div class="modulo-header">
+                    <div class="modulo-header__izquierda">
+                        <div class="buscador">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+                            <input type="text" id="buscador-categorias" placeholder="Buscar categoría...">
+                        </div>
+                    </div>
+                    <button class="btn btn-pos-primario" id="btn-nueva-categoria" data-solo-admin>
+                        + Nueva categoría
+                    </button>
+                </div>
+
+                <div class="card-pos" style="padding:0;">
+                    <div class="table-responsive">
+                        <table class="tabla-pos">
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Descripción</th>
+                                    <th style="width:110px;">N° Productos</th>
+                                    <th style="width:120px;" data-solo-admin>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-categorias-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal crear/editar categoría -->
+    <div class="modal fade" id="modal-categoria" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content" style="border-radius:16px; border:none;">
+                <form id="form-categoria">
+                    <div class="modal-header">
+                        <h5 class="modal-title font-display" id="modal-categoria-titulo">Nueva categoría</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" id="categoria-id">
+                        <div class="mb-3">
+                            <label class="form-label" for="categoria-nombre">Nombre</label>
+                            <input type="text" class="form-control" id="categoria-nombre" required>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label" for="categoria-descripcion">Descripción</label>
+                            <textarea class="form-control" id="categoria-descripcion" rows="3"></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-pos-secundario" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-pos-primario">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/categorias.js"></script>
+</body>
+</html>
