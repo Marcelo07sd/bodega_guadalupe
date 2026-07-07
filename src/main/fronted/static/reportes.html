@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reportes · Bodega Guadalupe</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="app-layout">
+        <div id="sidebar-container"></div>
+
+        <div class="main-content">
+            <header class="topbar">
+                <div>
+                    <div class="topbar__titulo">Reportes</div>
+                    <div class="topbar__subtitulo">Estadísticas de ventas, productos e inventario</div>
+                </div>
+            </header>
+
+            <main class="contenido">
+
+                <!-- ============== Gráficos generales ============== -->
+                <div class="card-pos mb-3">
+                    <div class="d-flex flex-wrap align-items-end gap-3 mb-3">
+                        <div>
+                            <label class="form-label d-block">Desde</label>
+                            <input type="date" class="form-control" id="graficos-desde">
+                        </div>
+                        <div>
+                            <label class="form-label d-block">Hasta</label>
+                            <input type="date" class="form-control" id="graficos-hasta">
+                        </div>
+                        <button class="btn btn-pos-primario" id="btn-actualizar-graficos">Actualizar gráficos</button>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-lg-6">
+                            <h6 class="font-display" style="font-size:15px;">Ventas por mes</h6>
+                            <div class="grafico-caja">
+                                <canvas id="grafico-ventas-mes"></canvas>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <h6 class="font-display" style="font-size:15px;">Ventas por tipo de pago</h6>
+                            <div class="grafico-caja">
+                                <canvas id="grafico-tipo-pago-reportes"></canvas>
+                            </div>
+                            <div class="leyenda-pagos" id="leyenda-tipo-pago-reportes"></div>
+                        </div>
+                        <div class="col-lg-6">
+                            <h6 class="font-display" style="font-size:15px;">Top 10 productos vendidos</h6>
+                            <div class="grafico-caja">
+                                <canvas id="grafico-top-productos"></canvas>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <h6 class="font-display" style="font-size:15px;">Ventas por categoría</h6>
+                            <div class="grafico-caja">
+                                <canvas id="grafico-por-categoria"></canvas>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <h6 class="font-display" style="font-size:15px;">Ventas por vendedor</h6>
+                            <div class="grafico-caja">
+                                <canvas id="grafico-por-vendedor"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ============== Tabla de reporte detallado ============== -->
+                <div class="card-pos">
+                    <div class="modulo-header">
+                        <div class="modulo-header__izquierda flex-wrap">
+                            <div>
+                                <label class="form-label d-block">Tipo de reporte</label>
+                                <select class="form-select" id="select-tipo-reporte" style="min-width:240px;">
+                                    <option value="ventas-diarias">Ventas diarias</option>
+                                    <option value="ventas-mensuales">Ventas mensuales</option>
+                                    <option value="ventas-anuales">Ventas anuales</option>
+                                    <option value="por-vendedor">Ventas por vendedor</option>
+                                    <option value="por-categoria">Ventas por categoría</option>
+                                    <option value="tipo-pago">Ventas por tipo de pago</option>
+                                    <option value="productos-mas-vendidos">Productos más vendidos</option>
+                                    <option value="productos-menos-vendidos">Productos menos vendidos</option>
+                                    <option value="productos-sin-stock">Productos sin stock</option>
+                                    <option value="productos-stock-bajo">Productos con stock bajo</option>
+                                    <option value="ingresos-diarios">Ingresos diarios</option>
+                                    <option value="ingresos-mensuales">Ingresos mensuales</option>
+                                </select>
+                            </div>
+                            <div id="filtros-fecha-reporte" class="d-flex gap-2 flex-wrap">
+                                <div>
+                                    <label class="form-label d-block">Desde</label>
+                                    <input type="date" class="form-control" id="reporte-desde">
+                                </div>
+                                <div>
+                                    <label class="form-label d-block">Hasta</label>
+                                    <input type="date" class="form-control" id="reporte-hasta">
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-pos-primario" id="btn-exportar-pdf">
+                            ⬇ Exportar a PDF
+                        </button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="tabla-pos">
+                            <thead id="tabla-reporte-head"></thead>
+                            <tbody id="tabla-reporte-body"></tbody>
+                        </table>
+                    </div>
+                    <div class="d-flex justify-content-end p-3" id="paginacion-reporte"></div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/reportes.js"></script>
+</body>
+</html>

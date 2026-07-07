@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard · Bodega Guadalupe</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="app-layout">
+        <div id="sidebar-container"></div>
+
+        <div class="main-content">
+            <header class="topbar">
+                <div>
+                    <div class="topbar__titulo">Dashboard</div>
+                    <div class="topbar__subtitulo">Resumen general de la tienda</div>
+                </div>
+            </header>
+
+            <main class="contenido">
+
+                <div class="kpis" id="kpis-contenedor">
+                    <!-- Las tarjetas de indicadores se insertan por JS -->
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-lg-6">
+                        <div class="card-pos">
+                            <h6 class="font-display mb-3" style="font-size:16px;">Ventas de los últimos 7 días</h6>
+                            <div class="grafico-caja">
+                                <canvas id="grafico-ventas-semana"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="card-pos">
+                            <h6 class="font-display mb-3" style="font-size:16px;">Ventas por método de pago (mes actual)</h6>
+                            <div class="grafico-caja">
+                                <canvas id="grafico-tipo-pago"></canvas>
+                            </div>
+                            <div class="leyenda-pagos" id="leyenda-tipo-pago"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
